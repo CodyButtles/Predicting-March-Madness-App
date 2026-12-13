@@ -1,0 +1,266 @@
+{
+  "UL": [
+    {
+      "seed": 1,
+      "team": "cbb/schools/duke/"
+    },
+    {
+      "seed": 2,
+      "team": "cbb/schools/connecticut/"
+    },
+    {
+      "seed": 3,
+      "team": "cbb/schools/michigan-state/"
+    },
+    {
+      "seed": 4,
+      "team": "cbb/schools/kansas/"
+    },
+    {
+      "seed": 5,
+      "team": "cbb/schools/st-johns-ny/"
+    },
+    {
+      "seed": 6,
+      "team": "cbb/schools/louisville/"
+    },
+    {
+      "seed": 7,
+      "team": "cbb/schools/ucla/"
+    },
+    {
+      "seed": 8,
+      "team": "cbb/schools/ohio-state/"
+    },
+    {
+      "seed": 9,
+      "team": "cbb/schools/texas-christian/"
+    },
+    {
+      "seed": 10,
+      "team": "cbb/schools/central-florida/"
+    },
+    {
+      "seed": 11,
+      "team": "cbb/schools/south-florida/"
+    },
+    {
+      "seed": 12,
+      "team": "cbb/schools/northern-iowa/"
+    },
+    {
+      "seed": 13,
+      "team": "cbb/schools/california-baptist/"
+    },
+    {
+      "seed": 14,
+      "team": "cbb/schools/north-dakota-state/"
+    },
+    {
+      "seed": 15,
+      "team": "cbb/schools/furman/"
+    },
+    {
+      "seed": 16,
+      "team": "cbb/schools/siena/"
+    }
+  ],
+  "UR": [
+    {
+      "seed": 1,
+      "team": "cbb/schools/arizona/"
+    },
+    {
+      "seed": 2,
+      "team": "cbb/schools/purdue/"
+    },
+    {
+      "seed": 3,
+      "team": "cbb/schools/gonzaga/"
+    },
+    {
+      "seed": 4,
+      "team": "cbb/schools/arkansas/"
+    },
+    {
+      "seed": 5,
+      "team": "cbb/schools/wisconsin/"
+    },
+    {
+      "seed": 6,
+      "team": "cbb/schools/brigham-young/"
+    },
+    {
+      "seed": 7,
+      "team": "cbb/schools/miami-fl/"
+    },
+    {
+      "seed": 8,
+      "team": "cbb/schools/villanova/"
+    },
+    {
+      "seed": 9,
+      "team": "cbb/schools/utah-state/"
+    },
+    {
+      "seed": 10,
+      "team": "cbb/schools/missouri/"
+    },
+    {
+      "seed": 11,
+      "team": "cbb/schools/texas/"
+    },
+    {
+      "seed": 12,
+      "team": "cbb/schools/high-point/"
+    },
+    {
+      "seed": 13,
+      "team": "cbb/schools/hawaii/"
+    },
+    {
+      "seed": 14,
+      "team": "cbb/schools/kennesaw-state/"
+    },
+    {
+      "seed": 15,
+      "team": "cbb/schools/queens-nc/"
+    },
+    {
+      "seed": 16,
+      "team": "cbb/schools/long-island-university/"
+    }
+  ],
+  "LL": [
+    {
+      "seed": 1,
+      "team": "cbb/schools/florida/"
+    },
+    {
+      "seed": 2,
+      "team": "cbb/schools/houston/"
+    },
+    {
+      "seed": 3,
+      "team": "cbb/schools/illinois/"
+    },
+    {
+      "seed": 4,
+      "team": "cbb/schools/nebraska/"
+    },
+    {
+      "seed": 5,
+      "team": "cbb/schools/vanderbilt/"
+    },
+    {
+      "seed": 6,
+      "team": "cbb/schools/north-carolina/"
+    },
+    {
+      "seed": 7,
+      "team": "cbb/schools/saint-marys-ca/"
+    },
+    {
+      "seed": 8,
+      "team": "cbb/schools/clemson/"
+    },
+    {
+      "seed": 9,
+      "team": "cbb/schools/iowa/"
+    },
+    {
+      "seed": 10,
+      "team": "cbb/schools/texas-am/"
+    },
+    {
+      "seed": 11,
+      "team": "cbb/schools/virginia-commonwealth/"
+    },
+    {
+      "seed": 12,
+      "team": "cbb/schools/mcneese-state/"
+    },
+    {
+      "seed": 13,
+      "team": "cbb/schools/troy/"
+    },
+    {
+      "seed": 14,
+      "team": "cbb/schools/pennsylvania/"
+    },
+    {
+      "seed": 15,
+      "team": "cbb/schools/idaho/"
+    },
+    {
+      "seed": 16,
+      "team": "cbb/schools/prairie-view/"
+    }
+  ],
+  "LR": [
+    {
+      "seed": 1,
+      "team": "cbb/schools/michigan/"
+    },
+    {
+      "seed": 2,
+      "team": "cbb/schools/iowa-state/"
+    },
+    {
+      "seed": 3,
+      "team": "cbb/schools/virginia/"
+    },
+    {
+      "seed": 4,
+      "team": "cbb/schools/alabama/"
+    },
+    {
+      "seed": 5,
+      "team": "cbb/schools/texas-tech/"
+    },
+    {
+      "seed": 6,
+      "team": "cbb/schools/tennessee/"
+    },
+    {
+      "seed": 7,
+      "team": "cbb/schools/kentucky/"
+    },
+    {
+      "seed": 8,
+      "team": "cbb/schools/georgia/"
+    },
+    {
+      "seed": 9,
+      "team": "cbb/schools/saint-louis/"
+    },
+    {
+      "seed": 10,
+      "team": "cbb/schools/santa-clara/"
+    },
+    {
+      "seed": 11,
+      "team": "cbb/schools/southern-methodist/"
+    },
+    {
+      "seed": 12,
+      "team": "cbb/schools/akron/"
+    },
+    {
+      "seed": 13,
+      "team": "cbb/schools/hofstra/"
+    },
+    {
+      "seed": 14,
+      "team": "cbb/schools/wright-state/"
+    },
+    {
+      "seed": 15,
+      "team": "cbb/schools/tennessee-state/"
+    },
+    {
+      "seed": 16,
+      "team": "cbb/schools/howard/"
+    }
+  ]
+}

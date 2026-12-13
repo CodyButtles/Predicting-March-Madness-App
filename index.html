@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <title>Bracket Builder | Predicting March Madness</title>
+  <link rel="stylesheet" href="frontend/static_bracket.css">
+  <script defer src="frontend/static_bracket.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>REASON<span class="brand-accent">FOR</span>MADNESS<small>THE BRACKET LAB</small></span></a>
+    <span class="header-label">MEN'S COLLEGE BASKETBALL</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="live-dot"></span> THE ROAD TO THE CHAMPIONSHIP <span class="year-label"></span></p>
+        <h1>Make your <em>madness.</em></h1>
+        <p class="intro-copy">Your bracket, backed by the numbers. Pick your winners and see how the model sizes up every matchup.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-label"><span>YOUR BRACKET</span><span id="progress-count">0 / 63 PICKS</span></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <p>Every pick brings you closer to a champion.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-top">
+        <div>
+          <p class="eyebrow dark-eyebrow">YOUR TOURNAMENT</p>
+          <h2 id="workspace-title">The bracket <span class="year-label"></span></h2>
+          <p>Click any region to zoom in and make your picks.</p>
+        </div>
+        <button id="reset" class="reset-button" type="button">Reset bracket <span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="toolbar">
+        <nav id="region-tabs" class="tabs" aria-label="Bracket regions"></nav>
+        <p class="odds-key"><span></span> MODEL WIN PROBABILITY</p>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="team-insight" class="team-insight" aria-live="polite">Select a team to see its matchup and advancement odds.</div>
+      <div id="bracket" class="bracket" aria-live="polite">
+        <p class="loading">Loading bracket predictions…</p>
+      </div>
+      <div class="workspace-footer">
+        <span><strong>HOW TO PLAY</strong> &nbsp; Click a region to zoom in, then select a team to advance. Press Esc to return to the full bracket.</span>
+        <span>Probabilities reflect the model, not betting odds.</span>
+      </div>
+    </section>
+
+    <details class="about">
+      <summary>About these probabilities <span>+</span></summary>
+      <p>Matchup percentages are the model's estimated chances of winning that specific game. Advancement odds are precomputed tournament simulation results; they do not change with your picks. Confidence is the distance from a 50/50 matchup, not a measure of statistical uncertainty.</p>
+    </details>
+  </main>
+  <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
+</body>
+</html>
