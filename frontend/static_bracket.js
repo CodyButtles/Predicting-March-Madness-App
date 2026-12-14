@@ -257,7 +257,13 @@
     const board = stage && stage.firstElementChild;
     if (!board) return;
     board.style.transform = "none";
-    const scale = Math.min(1, stage.clientWidth / board.offsetWidth, Math.max(0.55, (window.innerHeight - 185) / board.offsetHeight));
+    board.style.width = "max-content";
+    const naturalW = board.offsetWidth;
+    const naturalH = board.offsetHeight;
+    const byHeight = Math.max(0.55, (window.innerHeight - 185) / naturalH);
+    const scale = Math.min(1.35, stage.clientWidth / naturalW, byHeight);
+    // Let the board grow sideways to fill any width the height limit leaves unused.
+    board.style.width = `${Math.max(naturalW, stage.clientWidth / scale)}px`;
     board.style.transform = `scale(${scale})`;
     stage.style.height = `${Math.ceil(board.offsetHeight * scale)}px`;
   }
