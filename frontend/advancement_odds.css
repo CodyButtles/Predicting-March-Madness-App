@@ -1,0 +1,75 @@
+.site-nav { display: flex; gap: 6px; }
+.site-nav a { color: #9ca8bb; text-decoration: none; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 6px; }
+.site-nav a:hover { color: #fff; background: #1b263b; }
+.site-nav a[aria-current="page"] { color: #101a30; background: #f0a16c; }
+.site-nav a:focus-visible, .brand:focus-visible { outline: 2px solid #f0a16c; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.favorites-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+.favorites-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 9px; color: #ecf0f4; font-size: 13px; }
+.favorites-list .seed-pill { background: #2a3650; color: #f0a16c; }
+.fav-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav-pct { color: #f0a16c; font-weight: 700; }
+.seed-pill { display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 6px; border-radius: 10px; background: #f0f2f5; color: #6b7686; font-size: 10px; font-weight: 700; }
+
+#odds-status:not(:empty) { margin: 0 32px 16px; padding: 12px; color: #8d4320; background: #fff3e9; border-radius: 5px; font-size: 13px; }
+.odds-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 24px; padding: 14px 32px 18px; border-top: 1px solid #e8ebef; border-bottom: 1px solid #e8ebef; background: #fafbfc; }
+.field { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field > span, .field > legend { padding: 0; color: #7e8999; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.field b { color: #b85e28; }
+.field input[type="search"], .field select { height: 34px; border: 1px solid #dfe4ea; border-radius: 6px; background: #fff; color: #17233a; padding: 0 10px; font: inherit; font-size: 12px; }
+.field input[type="search"] { width: 200px; }
+.field input:focus-visible, .field select:focus-visible, .chip:focus-visible, .sort-button:focus-visible, .odds-table-wrap:focus-visible { outline: 2px solid #d47640; outline-offset: 1px; }
+.range-pair { display: flex; align-items: center; gap: 8px; }
+.range-pair i { color: #98a2af; font-size: 11px; font-style: normal; }
+.field-threshold input[type="range"] { width: 170px; accent-color: #e98a4e; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { height: 34px; padding: 0 12px; border: 1px solid #dfe4ea; border-radius: 17px; background: #fff; color: #7e8999; cursor: pointer; font-size: 11px; font-weight: 700; }
+.chip[aria-pressed="true"] { border-color: #e98a4e; background: #fff1e6; color: #9b4b1d; }
+
+.odds-table-wrap { overflow: auto; max-height: min(70vh, 760px); }
+.odds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.odds-table th, .odds-table td { padding: 0; border-bottom: 1px solid #edf0f3; white-space: nowrap; }
+.odds-table th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: 0 1px 0 #e3e7ed; }
+.sort-button { width: 100%; padding: 12px 14px; border: 0; background: transparent; color: #6b7686; cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.sort-button:hover { color: #b85e28; }
+.odds-table th[aria-sort="ascending"] .sort-button, .odds-table th[aria-sort="descending"] .sort-button { color: #17233a; }
+.odds-table th.col-pct .sort-button, .odds-table th.col-num .sort-button { text-align: right; }
+.odds-table tbody tr:hover td { background: #fffaf6; }
+.col-team { min-width: 210px; padding-left: 14px !important; }
+.col-team .team-label { margin-left: 10px; color: #17233a; font-weight: 600; }
+.col-num { padding: 0 14px !important; text-align: right; color: #6b7686; width: 64px; }
+.col-region { padding: 0 14px !important; color: #6b7686; }
+.odds-table td.col-team { padding: 9px 14px !important; }
+.odds-table td.col-pct { position: relative; min-width: 104px; padding: 9px 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.pct-bar { position: absolute; inset: 5px auto 5px 0; width: var(--w); background: #fde3d1; border-radius: 0 3px 3px 0; }
+.pct-text { position: relative; color: #364357; }
+td[data-round="Champ"] .pct-bar { background: #f7c9a8; }
+td[data-round="Champ"] .pct-text { color: #17233a; font-weight: 700; }
+.empty-row { padding: 36px 14px !important; text-align: center; color: #98a2af; }
+
+.odds-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1800px; width: 90%; margin: 20px auto 0; }
+.panel { background: #fff; border: 1px solid #e3e7ed; border-radius: 10px; padding: 20px 22px 22px; }
+.panel h3 { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: 20px; font-weight: 400; }
+.panel-note { margin: 6px 0 16px; color: #7e8999; font-size: 11px; line-height: 1.5; }
+.panel-empty { color: #98a2af; font-size: 12px; }
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(120px, 42%) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 12px; }
+.bar-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2f3c4d; }
+.bar-track { height: 8px; border-radius: 4px; background: #f0f2f5; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 4px; background: #e98a4e; }
+.bar-value { min-width: 44px; color: #17233a; font-size: 11px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#upset-list .bar-row { grid-template-columns: minmax(130px, 52%) minmax(0, 1fr) auto; }
+
+@media (max-width: 1100px) { .odds-panels { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .site-header { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .site-nav { width: 100%; }
+  .site-nav a { flex: 1; text-align: center; padding: 9px 6px; }
+  .odds-filters { padding: 14px 20px 18px; }
+  .field input[type="search"], .field-threshold input[type="range"] { width: 100%; }
+  .field-search, .field-threshold { flex: 1 1 100%; }
+  #odds-status:not(:empty) { margin: 0 20px 16px; }
+  .odds-panels { width: 90%; }
+}

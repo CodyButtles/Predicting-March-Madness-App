@@ -6,56 +6,115 @@
   <meta name="theme-color" content="#101a30">
   <title>Bracket Builder | Predicting March Madness</title>
   <link rel="stylesheet" href="frontend/static_bracket.css">
+  <link rel="stylesheet" href="frontend/advancement_odds.css">
+  <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
+  <script defer src="frontend/advancement_odds.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>REASON<span class="brand-accent">FOR</span>MADNESS<small>THE BRACKET LAB</small></span></a>
-    <span class="header-label">MEN'S COLLEGE BASKETBALL</span>
+    <a class="brand" href="#/bracket"><span class="brand-mark">M</span><span>REASON<span class="brand-accent">FOR</span>MADNESS<small>THE BRACKET LAB</small></span></a>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="#/bracket" data-page-link="bracket">Bracket builder</a>
+      <a href="#/odds" data-page-link="odds">Advancement odds</a>
+    </nav>
   </header>
 
   <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow"><span class="live-dot"></span> THE ROAD TO THE CHAMPIONSHIP <span class="year-label"></span></p>
-        <h1>Make your <em>madness.</em></h1>
-        <p class="intro-copy">Your bracket, backed by the numbers. Pick your winners and see how the model sizes up every matchup.</p>
-      </div>
-      <div class="progress-card">
-        <div class="progress-label"><span>YOUR BRACKET</span><span id="progress-count">0 / 63 PICKS</span></div>
-        <div class="progress-track"><div id="progress-bar"></div></div>
-        <p>Every pick brings you closer to a champion.</p>
-      </div>
-    </section>
-
-    <section class="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-top">
+    <div id="page-bracket">
+      <section class="intro">
         <div>
-          <p class="eyebrow dark-eyebrow">YOUR TOURNAMENT</p>
-          <h2 id="workspace-title">The bracket <span class="year-label"></span></h2>
-          <p>Click any region to zoom in and make your picks.</p>
+          <p class="eyebrow"><span class="live-dot"></span> THE ROAD TO THE CHAMPIONSHIP <span class="year-label"></span></p>
+          <h1>Make your <em>madness.</em></h1>
+          <p class="intro-copy">Your bracket, backed by the numbers. Pick your winners and see how the model sizes up every matchup.</p>
         </div>
-        <button id="reset" class="reset-button" type="button">Reset bracket <span aria-hidden="true">↻</span></button>
-      </div>
-      <div class="toolbar">
-        <nav id="region-tabs" class="tabs" aria-label="Bracket regions"></nav>
-        <p class="odds-key"><span></span> MODEL WIN PROBABILITY</p>
-      </div>
-      <div id="status" role="status" aria-live="polite"></div>
-      <div id="team-insight" class="team-insight" aria-live="polite">Select a team to see its matchup and advancement odds.</div>
-      <div id="bracket" class="bracket" aria-live="polite">
-        <p class="loading">Loading bracket predictions…</p>
-      </div>
-      <div class="workspace-footer">
-        <span><strong>HOW TO PLAY</strong> &nbsp; Click a region to zoom in, then select a team to advance. Press Esc to return to the full bracket.</span>
-        <span>Probabilities reflect the model, not betting odds.</span>
-      </div>
-    </section>
+        <div class="progress-card">
+          <div class="progress-label"><span>YOUR BRACKET</span><span id="progress-count">0 / 63 PICKS</span></div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+          <p>Every pick brings you closer to a champion.</p>
+        </div>
+      </section>
 
-    <details class="about">
-      <summary>About these probabilities <span>+</span></summary>
-      <p>Matchup percentages are the model's estimated chances of winning that specific game. Advancement odds are precomputed tournament simulation results; they do not change with your picks. Confidence is the distance from a 50/50 matchup, not a measure of statistical uncertainty.</p>
-    </details>
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">YOUR TOURNAMENT</p>
+            <h2 id="workspace-title">The bracket <span class="year-label"></span></h2>
+            <p>Click any region to zoom in and make your picks.</p>
+          </div>
+          <button id="reset" class="reset-button" type="button">Reset bracket <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="toolbar">
+          <nav id="region-tabs" class="tabs" aria-label="Bracket regions"></nav>
+          <p class="odds-key"><span></span> MODEL WIN PROBABILITY</p>
+        </div>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="team-insight" class="team-insight" aria-live="polite">Select a team to see its matchup and advancement odds.</div>
+        <div id="bracket" class="bracket" aria-live="polite">
+          <p class="loading">Loading bracket predictions…</p>
+        </div>
+        <div class="workspace-footer">
+          <span><strong>HOW TO PLAY</strong> &nbsp; Click a region to zoom in, then select a team to advance. Press Esc to return to the full bracket.</span>
+          <span>Probabilities reflect the model, not betting odds.</span>
+        </div>
+      </section>
+
+      <details class="about">
+        <summary>About these probabilities <span>+</span></summary>
+        <p>Matchup percentages are the model's estimated chances of winning that specific game. Advancement odds are precomputed tournament simulation results; they do not change with your picks. Confidence is the distance from a 50/50 matchup, not a measure of statistical uncertainty.</p>
+      </details>
+    </div>
+
+    <div id="page-odds" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> ROUND-BY-ROUND ODDS <span class="year-label"></span></p>
+          <h1>Who goes the <em>distance?</em></h1>
+          <p class="intro-copy">Every team's chance to reach each round, from thousands of simulated tournaments.</p>
+        </div>
+        <div class="progress-card" id="odds-favorites" aria-live="polite">
+          <div class="progress-label"><span>TITLE FAVORITES</span><span>CHAMPION %</span></div>
+          <ol class="favorites-list"><li>Loading…</li></ol>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="odds-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">THE FIELD</p>
+            <h2 id="odds-title">Advancement odds <span class="year-label"></span></h2>
+            <p id="odds-summary" aria-live="polite">Loading advancement odds…</p>
+          </div>
+          <button id="odds-clear" class="reset-button" type="button">Clear filters</button>
+        </div>
+        <div id="odds-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" id="odds-filters" onsubmit="return false">
+          <label class="field field-search"><span>Search team</span><input id="odds-search" type="search" placeholder="e.g. Duke" autocomplete="off"></label>
+          <fieldset class="field field-regions"><legend>Region</legend><div id="odds-regions" class="chips"></div></fieldset>
+          <label class="field"><span>Seeds</span>
+            <span class="range-pair"><select id="odds-seed-min" aria-label="Lowest seed number"></select><i>to</i><select id="odds-seed-max" aria-label="Highest seed number"></select></span>
+          </label>
+          <label class="field"><span>Minimum chance in</span>
+            <span class="range-pair"><select id="odds-min-round" aria-label="Round for minimum chance"></select></span>
+          </label>
+          <label class="field field-threshold"><span>At least <b id="odds-min-value">0%</b></span>
+            <input id="odds-min-pct" type="range" min="0" max="100" step="1" value="0" disabled aria-label="Minimum percentage"></label>
+        </form>
+        <div class="odds-table-wrap" tabindex="0" role="region" aria-label="Advancement odds table" id="odds-table-wrap">
+          <table class="odds-table" id="odds-table"></table>
+        </div>
+        <div class="workspace-footer">
+          <span><strong>TIP</strong> &nbsp; Click a column heading to sort. Click again to reverse the order.</span>
+          <span>Odds come from simulation and do not change with your bracket picks.</span>
+        </div>
+      </section>
+
+      <section class="odds-panels" aria-label="Odds highlights">
+        <article class="panel"><h3>Championship odds</h3><p class="panel-note" id="champ-note"></p><div id="champ-bars" class="bars"></div></article>
+        <article class="panel"><h3>Final Four by region</h3><p class="panel-note" id="region-note"></p><div id="region-bars" class="bars"></div></article>
+        <article class="panel"><h3>Upset value spotlight</h3><p class="panel-note">Top 10 seeds 9 and lower by championship probability, across the whole field.</p><div id="upset-list" class="bars"></div></article>
+      </section>
+    </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
 </body>

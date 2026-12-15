@@ -1,21 +1,31 @@
 # Predicting March Madness (Public App)
 
-## Static bracket for GitHub Pages
+## Static site for GitHub Pages
 
-The root `index.html` is a standalone bracket builder, separate from the
-Streamlit app. It uses the 2026 bracket field, advancement probabilities and
-matchup predictions in `predictions/2026/`. Picks are saved in the visitor's browser.
-It opens on a full-bracket view; clicking a region zooms in to make picks, and
-`Esc` returns to the full bracket.
+The root `index.html` is a standalone multi-page site, separate from the
+Streamlit app. Pages are switched with URL hashes and share one set of
+prediction files in `predictions/2026/`:
+
+- `#/bracket` — interactive bracket builder (`frontend/static_bracket.js`).
+  Opens on a full-bracket view; clicking a region zooms in to make picks, and
+  `Esc` returns to the full bracket. Picks are saved in the visitor's browser.
+- `#/odds` — advancement odds table (`frontend/advancement_odds.js`) with
+  search, region/seed/minimum-percentage filters, sortable columns, and
+  championship, region and upset-spotlight panels.
+
+`frontend/site.js` holds the shared pieces (year, cached data loading, team
+names, routing). To add a page, add a `page-<name>` section and nav link in
+`index.html`, add `<name>` to `PAGES` in `site.js`, and put the page logic in
+its own script.
 
 To preview it, serve this directory over HTTP (for example, run
 `python -m http.server 8000` here and open `http://localhost:8000/`).
 Opening the HTML file directly may block loading the JSON files.
 
 To publish, enable GitHub Pages for this public repository and select the root
-of the publishing branch. For another year, update the `YEAR` constant in
-`frontend/static_bracket.js` and add that year's three prediction JSON files
-under `predictions/<year>/`.
+of the publishing branch. For another year, update `YEAR` in
+`frontend/site.js` and add that year's prediction JSON files under
+`predictions/<year>/`.
 
 Everything in the public repository and GitHub Pages site is downloadable.
 Only publish reviewed bracket fields and prediction outputs here; never copy

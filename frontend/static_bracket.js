@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const YEAR = 2026;
+  const YEAR = MM.YEAR;
   const REGIONS = [
     { key: "UL", label: "Upper left" },
     { key: "UR", label: "Upper right" },
@@ -29,10 +29,7 @@
     status.textContent = message;
   }
 
-  function nameOf(team) {
-    return team.split("/").filter(Boolean).pop().split("-")
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-  }
+  const nameOf = MM.nameOf;
 
   function probability(team, opponent) {
     if (!team || !opponent) return null;
@@ -255,7 +252,7 @@
   function fitOverview() {
     const stage = bracket.querySelector(".ov-stage");
     const board = stage && stage.firstElementChild;
-    if (!board) return;
+    if (!board || !stage.clientWidth) return;
     board.style.transform = "none";
     board.style.width = "max-content";
     const naturalW = board.offsetWidth;
@@ -348,14 +345,9 @@
     }
   }
 
-  async function loadJson(name) {
-    const response = await fetch(`predictions/${YEAR}/${name}.json`);
-    if (!response.ok) throw new Error(`${name}.json: HTTP ${response.status}`);
-    return response.json();
-  }
+  const loadJson = MM.loadJson;
 
   async function init() {
-    document.querySelectorAll(".year-label").forEach(element => { element.textContent = YEAR; });
     document.getElementById("reset").disabled = true;
     try {
       const [field, adv, matchup] = await Promise.all([
@@ -379,7 +371,7 @@
   new ResizeObserver(fitOverview).observe(bracket);
   window.addEventListener("resize", fitOverview);
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && data && selected !== OVERVIEW) go(OVERVIEW, "out");
+    if (event.key === "Escape" && data && selected !== OVERVIEW && MM.currentPage() === "bracket") go(OVERVIEW, "out");
   });
 
   document.getElementById("reset").addEventListener("click", () => {
