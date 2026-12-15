@@ -2,7 +2,8 @@
   "use strict";
 
   const YEAR = 2026;
-  const PAGES = ["bracket", "odds"];
+  const PAGES = ["bracket", "odds", "matchup"];
+  const PAGE_TITLES = { bracket: "Bracket Builder", odds: "Advancement Odds", matchup: "Game Explorer" };
   const DEFAULT_PAGE = "bracket";
   const cache = new Map();
 
@@ -24,9 +25,19 @@
       .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   }
 
-  function currentPage() {
-    const page = window.location.hash.replace(/^#\/?/, "");
-    return PAGES.includes(page) ? page : DEFAULT_PAGE;
+  // Hash looks like "#/page?key=value"; the query part carries page state such as selected teams.
+  function parseHash() {
+    const [path, query = ""] = window.location.hash.replace(/^#\/?/, "").split("?");
+    return { page: PAGES.includes(path) ? path : DEFAULT_PAGE, params: new URLSearchParams(query) };
+  }
+
+  const currentPage = () => parseHash().page;
+  const hashParams = () => parseHash().params;
+
+  // Updates the address bar without firing hashchange or scrolling.
+  function replaceParams(page, params) {
+    const query = params.toString();
+    window.history.replaceState(null, "", `#/${page}${query ? `?${query}` : ""}`);
   }
 
   function route() {
@@ -39,11 +50,11 @@
       if (link.dataset.pageLink === active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    document.title = `${active === "odds" ? "Advancement Odds" : "Bracket Builder"} | Predicting March Madness`;
+    document.title = `${PAGE_TITLES[active]} | Predicting March Madness`;
     window.dispatchEvent(new CustomEvent("mm:route", { detail: { page: active } }));
   }
 
-  window.MM = { YEAR, loadJson, nameOf, currentPage };
+  window.MM = { YEAR, loadJson, nameOf, currentPage, hashParams, replaceParams };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".year-label").forEach(element => { element.textContent = YEAR; });
     window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });

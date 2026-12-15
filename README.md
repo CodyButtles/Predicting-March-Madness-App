@@ -12,6 +12,10 @@ prediction files in `predictions/2026/`:
 - `#/odds` — advancement odds table (`frontend/advancement_odds.js`) with
   search, region/seed/minimum-percentage filters, sortable columns, and
   championship, region and upset-spotlight panels.
+- `#/matchup` — game-by-game explorer (`frontend/game_explorer.js`): pick any
+  two teams for win probabilities, confidence, each team's odds, a
+  distribution against the whole field, and model drivers. Teams are kept in
+  the link (`#/matchup?a=<slug>&b=<slug>`) so a matchup can be shared.
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in
@@ -24,8 +28,10 @@ Opening the HTML file directly may block loading the JSON files.
 
 To publish, enable GitHub Pages for this public repository and select the root
 of the publishing branch. For another year, update `YEAR` in
-`frontend/site.js` and add that year's prediction JSON files under
-`predictions/<year>/`.
+`frontend/site.js` and generate that year's files from the private repo with
+`python Scripts/export_static_site_data.py --year <year>`. It writes the
+prediction JSON files to `predictions/<year>/` and compacts the matchup
+explanations (about 1 MB instead of about 9 MB).
 
 Everything in the public repository and GitHub Pages site is downloadable.
 Only publish reviewed bracket fields and prediction outputs here; never copy

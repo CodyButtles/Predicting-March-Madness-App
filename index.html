@@ -7,9 +7,11 @@
   <title>Bracket Builder | Predicting March Madness</title>
   <link rel="stylesheet" href="frontend/static_bracket.css">
   <link rel="stylesheet" href="frontend/advancement_odds.css">
+  <link rel="stylesheet" href="frontend/game_explorer.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
+  <script defer src="frontend/game_explorer.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,6 +19,7 @@
     <nav class="site-nav" aria-label="Pages">
       <a href="#/bracket" data-page-link="bracket">Bracket builder</a>
       <a href="#/odds" data-page-link="odds">Advancement odds</a>
+      <a href="#/matchup" data-page-link="matchup">Game explorer</a>
     </nav>
   </header>
 
@@ -114,6 +117,50 @@
         <article class="panel"><h3>Final Four by region</h3><p class="panel-note" id="region-note"></p><div id="region-bars" class="bars"></div></article>
         <article class="panel"><h3>Upset value spotlight</h3><p class="panel-note">Top 10 seeds 9 and lower by championship probability, across the whole field.</p><div id="upset-list" class="bars"></div></article>
       </section>
+    </div>
+
+    <div id="page-matchup" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> HEAD TO HEAD <span class="year-label"></span></p>
+          <h1>Settle any <em>matchup.</em></h1>
+          <p class="intro-copy">Pick two teams to see the model's chance of each winning, and what is driving it.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-label"><span>READING CONFIDENCE</span></div>
+          <p class="card-copy">Confidence is how far a matchup sits from a coin flip, from 0% (50/50) to 100% (certain). It is not a statistical margin of error.</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="matchup-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">THE MATCHUP</p>
+            <h2 id="matchup-title">Game-by-game explorer</h2>
+            <p>Choose Team A and Team B. The link in your address bar can be shared.</p>
+          </div>
+          <div class="button-row">
+            <button id="gx-swap" class="reset-button" type="button">Swap teams ⇄</button>
+            <button id="gx-copy" class="reset-button" type="button">Copy link</button>
+          </div>
+        </div>
+        <div id="gx-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters gx-controls" onsubmit="return false">
+          <label class="field"><span>Team A</span><select id="gx-team-a"></select></label>
+          <label class="field"><span>Team B</span><select id="gx-team-b"></select></label>
+        </form>
+        <div id="gx-result" class="gx-result" aria-live="polite"><p class="loading">Loading matchup predictions…</p></div>
+      </section>
+
+      <section class="gx-panels" aria-label="Matchup details">
+        <article class="panel"><h3>Against the field</h3><p class="panel-note">How each team's win chance is spread across every possible opponent. The marker shows this matchup.</p><div id="gx-context" class="gx-context"></div></article>
+        <article class="panel"><h3>Drivers</h3><p class="panel-note" id="gx-drivers-note"></p><div id="gx-drivers"></div></article>
+      </section>
+
+      <details class="about">
+        <summary>How to read the drivers <span>+</span></summary>
+        <p>Driver values come from a separate explainability model (<span id="gx-model-name">an XGBoost model</span>) using SHAP-style contributions. A contribution is an additive push on the log-odds of Team A winning: positive helps Team A and negative hurts. A contribution of +0.69 roughly doubles Team A's odds. The value shown is the feature after the same normalization used for predictions, so it is not on the raw statistic's scale. This model's probability can differ slightly from the headline probability.</p>
+      </details>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
