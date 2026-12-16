@@ -21,6 +21,11 @@ prediction files in `predictions/2026/`:
   win rate), with a model-vs-history scatter, top-15 bars and a sortable
   table. It reads `historical_r64_seed_rates.json`, a small aggregate of
   seed-pairing win counts.
+- `#/optimizer` — bracket optimizer (`frontend/bracket_optimizer.js`): browse
+  the precomputed top 25, filter them by champion diversity, inspect all 63
+  picks, or run a new candidate search against the 5,000 precomputed tournament
+  outcomes. Live searches accept 50–2,000 candidates and run entirely in the
+  browser.
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in

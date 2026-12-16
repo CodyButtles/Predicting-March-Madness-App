@@ -9,11 +9,13 @@
   <link rel="stylesheet" href="frontend/advancement_odds.css">
   <link rel="stylesheet" href="frontend/game_explorer.css">
   <link rel="stylesheet" href="frontend/upset_finder.css">
+  <link rel="stylesheet" href="frontend/bracket_optimizer.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
   <script defer src="frontend/game_explorer.js"></script>
   <script defer src="frontend/upset_finder.js"></script>
+  <script defer src="frontend/bracket_optimizer.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,6 +25,7 @@
       <a href="#/odds" data-page-link="odds">Advancement odds</a>
       <a href="#/matchup" data-page-link="matchup">Game explorer</a>
       <a href="#/upsets" data-page-link="upsets">Upset finder</a>
+      <a href="#/optimizer" data-page-link="optimizer">Optimizer</a>
     </nav>
   </header>
 
@@ -208,6 +211,55 @@
           <span>History is the seed pairing's Round of 64 record across past tournaments.</span>
         </div>
       </section>
+    </div>
+
+    <div id="page-optimizer" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> EXPECTED ESPN SCORE <span class="year-label"></span></p>
+          <h1>Build a smarter <em>bracket.</em></h1>
+          <p class="intro-copy">Compare candidate brackets against thousands of simulated tournaments to find the strongest expected score.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-label"><span>SCORING</span><span>1,920 MAX</span></div>
+          <p class="card-copy">10 points per Round of 64 winner, doubling each round to 320 for the champion. Optimized means highest expected score, not most likely to be perfect.</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="optimizer-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">MONTE CARLO SEARCH</p>
+            <h2 id="optimizer-title">Bracket optimizer</h2>
+            <p id="optimizer-source">Loading precomputed brackets…</p>
+          </div>
+          <button id="opt-precomputed" class="reset-button" type="button" hidden>Precomputed results</button>
+        </div>
+        <div id="opt-status" role="status" aria-live="polite"></div>
+        <details class="opt-settings" open>
+          <summary>Search and display settings <span>+</span></summary>
+          <form class="odds-filters" onsubmit="return false">
+            <label class="field"><span>Candidate brackets</span><input id="opt-candidates" type="number" min="50" max="2000" step="50" value="250"></label>
+            <label class="field field-threshold"><span>Leverage <b id="opt-leverage-value">0.25</b></span><input id="opt-leverage" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="Leverage from chalk to contrarian"></label>
+            <label class="field"><span>Random seed</span><input id="opt-seed" type="number" min="0" max="10000000" step="1" value="7"></label>
+            <button id="opt-run" class="opt-run" type="button">Run optimizer</button>
+          </form>
+          <div class="opt-display-controls">
+            <label class="field"><span>Champion diversity</span><select id="opt-mode"><option value="cap">Limit per champion</option><option value="none">None (pure top 25)</option><option value="top_champs">Top champions × brackets</option></select></label>
+            <label class="field" id="opt-cap-field"><span>Max per champion</span><input id="opt-cap" type="number" min="1" max="25" value="5"></label>
+            <label class="field" id="opt-top-field" hidden><span>Top champions</span><input id="opt-top-champs" type="number" min="1" max="25" value="10"></label>
+            <label class="field" id="opt-per-field" hidden><span>Brackets per champion</span><input id="opt-per-champ" type="number" min="1" max="25" value="3"></label>
+          </div>
+        </details>
+        <div id="opt-progress" class="opt-progress" hidden><span id="opt-progress-text"></span><div class="progress-track"><div id="opt-progress-bar"></div></div></div>
+        <div class="opt-results">
+          <div class="odds-table-wrap" tabindex="0" role="region" aria-label="Optimized brackets"><table class="odds-table" id="opt-table"></table></div>
+          <aside class="opt-summary" id="opt-summary" aria-live="polite"></aside>
+        </div>
+        <div class="workspace-footer"><span><strong>TIP</strong> &nbsp; Select a result to inspect all 63 picks. Live runs use 5,000 precomputed tournament outcomes.</span><span>Leverage changes candidate generation, not the scoring outcomes.</span></div>
+      </section>
+      <section class="opt-details" id="opt-details" aria-label="Selected bracket picks"></section>
+      <details class="about"><summary>How the optimizer works <span>+</span></summary><p>Candidates are generated from matchup probabilities. Leverage makes candidates chalkier or more contrarian. Each candidate is scored against 5,000 simulated tournaments; expected score is the mean and volatility is the standard deviation. The precomputed file contains only its original top 25 brackets, so diversity controls can filter that list but cannot add champions that were not saved. Live runs search new candidates.</p></details>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>

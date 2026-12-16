@@ -2,8 +2,8 @@
   "use strict";
 
   const YEAR = 2026;
-  const PAGES = ["bracket", "odds", "matchup", "upsets"];
-  const PAGE_TITLES = { bracket: "Bracket Builder", odds: "Advancement Odds", matchup: "Game Explorer", upsets: "Upset Finder" };
+  const PAGES = ["bracket", "odds", "matchup", "upsets", "optimizer"];
+  const PAGE_TITLES = { bracket: "Bracket Builder", odds: "Advancement Odds", matchup: "Game Explorer", upsets: "Upset Finder", optimizer: "Bracket Optimizer" };
   const DEFAULT_PAGE = "bracket";
   const cache = new Map();
 
