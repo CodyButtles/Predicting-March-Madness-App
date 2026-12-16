@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="frontend/game_explorer.css">
   <link rel="stylesheet" href="frontend/upset_finder.css">
   <link rel="stylesheet" href="frontend/bracket_optimizer.css">
+  <link rel="stylesheet" href="frontend/team_deep_dive.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
   <script defer src="frontend/game_explorer.js"></script>
   <script defer src="frontend/upset_finder.js"></script>
   <script defer src="frontend/bracket_optimizer.js"></script>
+  <script defer src="frontend/team_deep_dive.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,6 +28,7 @@
       <a href="#/matchup" data-page-link="matchup">Game explorer</a>
       <a href="#/upsets" data-page-link="upsets">Upset finder</a>
       <a href="#/optimizer" data-page-link="optimizer">Optimizer</a>
+      <a href="#/deepdive" data-page-link="deepdive">Team deep dive</a>
     </nav>
   </header>
 
@@ -260,6 +263,66 @@
       </section>
       <section class="opt-details" id="opt-details" aria-label="Selected bracket picks"></section>
       <details class="about"><summary>How the optimizer works <span>+</span></summary><p>Candidates are generated from matchup probabilities. Leverage makes candidates chalkier or more contrarian. Each candidate is scored against 5,000 simulated tournaments; expected score is the mean and volatility is the standard deviation. The precomputed file contains only its original top 25 brackets, so diversity controls can filter that list but cannot add champions that were not saved. Live runs search new candidates.</p></details>
+    </div>
+
+    <div id="page-deepdive" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> TEAM PROFILE <span class="year-label"></span></p>
+          <h1>Know the <em>team.</em></h1>
+          <p class="intro-copy">One team's odds, first-round matchup, and the stats where it stands apart from the rest of the field.</p>
+        </div>
+        <div class="progress-card" id="dd-card" aria-live="polite"><div class="progress-label"><span>SELECTED TEAM</span></div><p class="card-copy">Loading…</p></div>
+      </section>
+
+      <section class="workspace" aria-labelledby="dd-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">DEEP DIVE</p>
+            <h2 id="dd-title">Team deep dive <span class="year-label"></span></h2>
+            <p id="dd-summary" aria-live="polite">Loading team data…</p>
+          </div>
+          <button id="dd-reset" class="reset-button" type="button">Reset filters</button>
+        </div>
+        <div id="dd-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" onsubmit="return false">
+          <label class="field"><span>Team</span><select id="dd-team"></select></label>
+          <label class="field field-threshold"><span>Outlier threshold |z| <b id="dd-z-value">1.25</b></span><input id="dd-z" type="range" min="0.5" max="3" step="0.05" value="1.25" aria-label="Outlier threshold in z-score units"></label>
+          <label class="field"><span>Show top N</span><input id="dd-top" type="number" min="5" max="30" step="1" value="12"></label>
+          <label class="dd-check"><input id="dd-opp" type="checkbox"> Include opponent_ metrics</label>
+          <label class="dd-check"><input id="dd-last3" type="checkbox"> Include *_last_3 metrics</label>
+        </form>
+        <div class="dd-grid">
+          <article class="dd-block"><h3>Advancement odds</h3><p class="panel-note">Chance to reach each round, from tournament simulations.</p><div id="dd-adv" class="bars"></div></article>
+          <article class="dd-block"><h3>Round of 64 matchup</h3><p class="panel-note">The team's first game and the model's win probability.</p><div id="dd-r64"></div></article>
+        </div>
+      </section>
+
+      <section class="dd-grid dd-outer" aria-label="Statistical outliers">
+        <article class="panel"><h3>High outliers</h3><p class="panel-note" id="dd-high-note"></p><div class="odds-table-wrap"><table class="odds-table dd-table" id="dd-high"></table></div></article>
+        <article class="panel"><h3>Low outliers</h3><p class="panel-note" id="dd-low-note"></p><div class="odds-table-wrap"><table class="odds-table dd-table" id="dd-low"></table></div></article>
+      </section>
+
+      <section class="dd-grid dd-outer" aria-label="Metric explorer and profile">
+        <article class="panel">
+          <h3>Explore a metric</h3>
+          <p class="panel-note">Where the team sits among every team in the field, as a z-score. The marker is the selected team.</p>
+          <div class="dd-controls">
+            <label class="field"><span>Metric</span><select id="dd-metric"></select></label>
+            <label class="field field-threshold"><span>Histogram bins <b id="dd-bins-value">25</b></span><input id="dd-bins" type="range" min="10" max="50" step="1" value="25" aria-label="Histogram bins"></label>
+          </div>
+          <p class="dd-metric-line" id="dd-metric-line"></p>
+          <div id="dd-hist" class="dd-chart"></div>
+        </article>
+        <article class="panel">
+          <h3>Team profile</h3>
+          <p class="panel-note">Each axis is the average percentile across a few raw metrics. Defensive efficiency and opponent points per game are inverted so a higher percentile is always better.</p>
+          <div id="dd-radar" class="dd-chart"></div>
+          <div class="odds-table-wrap"><table class="odds-table dd-table" id="dd-profile"></table></div>
+        </article>
+      </section>
+
+      <details class="about"><summary>How the outliers are computed <span>+</span></summary><p>Stats come from the teams in this year's tournament data, including play-in teams (<span id="dd-peer-count">66</span> in total). A z-score is the team's value minus the field mean, divided by the field standard deviation. Percentile is the share of teams at or below the team's value, with ties split evenly. This view does not depend on model feature importances.</p></details>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>

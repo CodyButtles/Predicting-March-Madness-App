@@ -1,0 +1,56 @@
+#dd-status:not(:empty) { margin: 0 32px 16px; padding: 12px; color: #8d4320; background: #fff3e9; border-radius: 5px; font-size: 13px; }
+.dd-check { display: flex; align-items: center; gap: 8px; height: 34px; color: #455369; font-size: 12px; cursor: pointer; }
+.dd-check input { width: 16px; height: 16px; accent-color: #e98a4e; }
+.odds-filters input[type="number"] { width: 90px; height: 34px; border: 1px solid #dfe4ea; border-radius: 6px; background: #fff; color: #17233a; padding: 0 10px; font: inherit; font-size: 12px; }
+.odds-filters input[type="number"]:focus-visible { outline: 2px solid #d47640; outline-offset: 1px; }
+
+.dd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid #e8ebef; }
+.dd-block { padding: 24px 32px 28px; }
+.dd-block + .dd-block { border-left: 1px solid #e8ebef; }
+.dd-block h3 { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-size: 20px; font-weight: 400; }
+.dd-outer { max-width: 1800px; width: 90%; margin: 20px auto 0; gap: 20px; border-top: 0; }
+.dd-outer .panel { min-width: 0; }
+.dd-matchup { margin: 0; color: #17233a; font-size: 16px; font-weight: 600; }
+.dd-prob { margin: 18px 0 12px; color: #455369; font-size: 13px; }
+.dd-prob strong { color: #d4713a; font-family: "DM Serif Display", Georgia, serif; font-size: 40px; font-weight: 400; margin-right: 6px; }
+
+.dd-table { font-size: 12px; }
+.dd-table th { padding: 10px 12px; color: #6b7686; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.dd-table th.col-num { text-align: right; }
+.dd-table td { padding: 9px 12px; }
+.dd-table td.col-team { min-width: 0; white-space: normal; padding-left: 12px !important; color: #2f3c4d; }
+.dd-table td.col-num { width: auto; padding: 9px 12px !important; }
+.dd-z { font-weight: 700; }
+.dd-z.up { color: #217a54; }
+.dd-z.down { color: #b8423a; }
+.dd-used { color: #7e8999 !important; font-size: 11px; }
+.dd-outer .odds-table-wrap { max-height: 480px; }
+
+.dd-controls { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-bottom: 12px; }
+.dd-controls .field { flex: 1 1 200px; }
+.dd-controls select { width: 100%; }
+.dd-metric-line { margin: 0 0 8px; color: #455369; font-size: 12px; font-variant-numeric: tabular-nums; }
+.dd-chart svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+#dd-radar svg { max-width: 360px; }
+.dd-chart .axis { stroke: #c3cad4; }
+.dd-chart .tick { fill: #98a2af; font-size: 10px; }
+.dd-chart .axis-title { fill: #7e8999; font-size: 11px; font-weight: 700; }
+.dd-chart .hist-bar { fill: #f4cdb1; }
+.dd-chart .hist-bar:hover { fill: #e98a4e; }
+.dd-chart .marker { stroke: #17233a; stroke-width: 2; }
+.dd-chart .marker-label { fill: #17233a; font-size: 11px; font-weight: 700; }
+.dd-chart .ring { fill: none; stroke: #e3e7ed; }
+.dd-chart .axis-label { fill: #2f3c4d; font-size: 12px; font-weight: 600; }
+.dd-chart .shape { fill: #e98a4e; fill-opacity: .3; stroke: #d4713a; stroke-width: 2; }
+.dd-chart .shape-dot { fill: #d4713a; stroke: #fff; stroke-width: 1.5; }
+#dd-profile { margin-top: 10px; }
+
+@media (max-width: 1000px) {
+  .dd-grid { grid-template-columns: 1fr; }
+  .dd-block + .dd-block { border-left: 0; border-top: 1px solid #e8ebef; }
+  .dd-outer { gap: 20px; }
+}
+@media (max-width: 700px) {
+  .dd-block { padding: 20px; }
+  #dd-status:not(:empty) { margin: 0 20px 16px; }
+}

@@ -26,6 +26,11 @@ prediction files in `predictions/2026/`:
   picks, or run a new candidate search against the 5,000 precomputed tournament
   outcomes. Live searches accept 50–2,000 candidates and run entirely in the
   browser.
+- `#/deepdive` — team deep dive (`frontend/team_deep_dive.js`): a team's
+  advancement odds and Round of 64 matchup, its high and low statistical
+  outliers versus the field (z-scores and percentiles computed in the browser
+  from `team_stats.json`), a per-metric histogram, and a five-axis profile.
+  The team is kept in the link (`#/deepdive?team=<slug>`).
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in
@@ -45,7 +50,11 @@ explanations (about 1 MB instead of about 9 MB).
 
 Everything in the public repository and GitHub Pages site is downloadable.
 Only publish reviewed bracket fields and prediction outputs here; never copy
-training datasets, raw team data, model artifacts or credentials into it.
+training datasets, other years' raw team data, model artifacts or credentials
+into it. The one deliberate exception is `predictions/<year>/team_stats.json`:
+the numeric per-team stats for that single tournament year (no schedules and no
+other years), which the Team Deep Dive page needs. Delete that file and the
+page's data load to stop publishing it.
 The existing Streamlit app is unchanged.
 
 ## Existing Streamlit app
