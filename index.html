@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="frontend/static_bracket.css">
   <link rel="stylesheet" href="frontend/advancement_odds.css">
   <link rel="stylesheet" href="frontend/game_explorer.css">
+  <link rel="stylesheet" href="frontend/upset_finder.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
   <script defer src="frontend/game_explorer.js"></script>
+  <script defer src="frontend/upset_finder.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,6 +22,7 @@
       <a href="#/bracket" data-page-link="bracket">Bracket builder</a>
       <a href="#/odds" data-page-link="odds">Advancement odds</a>
       <a href="#/matchup" data-page-link="matchup">Game explorer</a>
+      <a href="#/upsets" data-page-link="upsets">Upset finder</a>
     </nav>
   </header>
 
@@ -161,6 +164,50 @@
         <summary>How to read the drivers <span>+</span></summary>
         <p>Driver values come from a separate explainability model (<span id="gx-model-name">an XGBoost model</span>) using SHAP-style contributions. A contribution is an additive push on the log-odds of Team A winning: positive helps Team A and negative hurts. A contribution of +0.69 roughly doubles Team A's odds. The value shown is the feature after the same normalization used for predictions, so it is not on the raw statistic's scale. This model's probability can differ slightly from the headline probability.</p>
       </details>
+    </div>
+
+    <div id="page-upsets" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> ROUND OF 64 <span class="year-label"></span></p>
+          <h1>Find the <em>upsets.</em></h1>
+          <p class="intro-copy">Where the model likes the underdog more than history does. Model edge is the model's probability minus the historical win rate for that seed pairing.</p>
+        </div>
+        <div class="progress-card" id="upset-top" aria-live="polite"><div class="progress-label"><span>BIGGEST MODEL EDGE</span></div><p class="card-copy">Loading…</p></div>
+      </section>
+
+      <section class="workspace" aria-labelledby="upset-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">UPSET RADAR</p>
+            <h2 id="upset-title">Upset finder <span class="year-label"></span></h2>
+            <p id="upset-summary" aria-live="polite">Loading upset data…</p>
+          </div>
+          <button id="upset-clear" class="reset-button" type="button">Reset view</button>
+        </div>
+        <div id="upset-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" onsubmit="return false">
+          <label class="field"><span>Sort upsets by</span><select id="upset-sort"></select></label>
+          <fieldset class="field field-regions"><legend>Region</legend><div id="upset-regions" class="chips"></div></fieldset>
+        </form>
+        <div class="upset-charts">
+          <article class="upset-chart">
+            <h3>Model vs historical upset rate</h3>
+            <p class="panel-note">Each dot is a Round of 64 game. Above the dashed line, the model is more bullish on the upset than history; below, more cautious. Dot size is the seed gap. Dots for the same seed pairing are nudged sideways so they do not overlap. Click a dot to highlight it below.</p>
+            <div id="upset-scatter" class="scatter"><div id="upset-tip" class="scatter-tip" hidden></div></div>
+          </article>
+          <article class="upset-chart">
+            <h3 id="upset-bars-title">Top upsets</h3>
+            <p class="panel-note">The 15 strongest upsets for the chosen sort. Green means the model sees more upset potential than history.</p>
+            <div id="upset-bars" class="bars"></div>
+          </article>
+        </div>
+        <div class="odds-table-wrap" tabindex="0" role="region" aria-label="Upset table"><table class="odds-table" id="upset-table"></table></div>
+        <div class="workspace-footer">
+          <span><strong>TIP</strong> &nbsp; Click a column heading to sort, or a row, bar or dot to highlight a game.</span>
+          <span>History is the seed pairing's Round of 64 record across past tournaments.</span>
+        </div>
+      </section>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>

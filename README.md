@@ -16,6 +16,11 @@ prediction files in `predictions/2026/`:
   two teams for win probabilities, confidence, each team's odds, a
   distribution against the whole field, and model drivers. Teams are kept in
   the link (`#/matchup?a=<slug>&b=<slug>`) so a matchup can be shared.
+- `#/upsets` — upset finder (`frontend/upset_finder.js`): Round of 64 upsets
+  ranked by model edge (model probability minus the seed pairing's historical
+  win rate), with a model-vs-history scatter, top-15 bars and a sortable
+  table. It reads `historical_r64_seed_rates.json`, a small aggregate of
+  seed-pairing win counts.
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in
