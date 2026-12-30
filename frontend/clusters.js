@@ -187,6 +187,7 @@
       ...rows.map(([k, v]) => make("div", "tt-row", `${k}<span>${v}</span>`))
     );
     t.hidden = false;
+    t.style.opacity = "1";
     const pad = 14;
     const rect = t.getBoundingClientRect();
     let x = evt.clientX + 16, y = evt.clientY + 16;
@@ -195,7 +196,7 @@
     t.style.left = `${x}px`;
     t.style.top = `${y}px`;
   }
-  function hideTooltip() { if (tooltip) tooltip.hidden = true; }
+  function hideTooltip() { if (tooltip) { tooltip.style.opacity = "0"; tooltip.hidden = true; } }
   function attachTooltip(container) {
     container.addEventListener("mousemove", evt => {
       const node = evt.target.closest("[data-team]");
@@ -391,15 +392,15 @@
   }
 
   function setupChips() {
-    buildChipGroup(el("cl-years"), years.map(y => ({ value: y })), () => state.years, y => String(y), (checked, value) => {
+    buildChipGroup(el("cl-years"), years.map(y => ({ value: y })), () => state.years, item => String(item.value), (checked, value) => {
       if (checked) state.years.add(value); else state.years.delete(value);
       refresh();
     });
-    buildChipGroup(el("cl-clusters"), clusters.map(c => ({ value: String(c) })), () => state.clusters, c => `Cluster ${c}`, (checked, value) => {
+    buildChipGroup(el("cl-clusters"), clusters.map(c => ({ value: String(c) })), () => state.clusters, item => `Cluster ${item.value}`, (checked, value) => {
       if (checked) state.clusters.add(value); else state.clusters.delete(value);
       refresh();
     });
-    buildChipGroup(el("cl-results"), results.map(r => ({ value: r })), () => state.results, r => r, (checked, value) => {
+    buildChipGroup(el("cl-results"), results.map(r => ({ value: r })), () => state.results, item => String(item.value), (checked, value) => {
       if (checked) state.results.add(value); else state.results.delete(value);
       refresh();
     });
