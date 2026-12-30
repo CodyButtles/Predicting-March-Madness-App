@@ -31,6 +31,11 @@ prediction files in `predictions/2026/`:
   outliers versus the field (z-scores and percentiles computed in the browser
   from `team_stats.json`), a per-metric histogram, and a five-axis profile.
   The team is kept in the link (`#/deepdive?team=<slug>`).
+- `#/portfolio` — upset portfolio builder (`frontend/upset_portfolio.js`):
+  selects a set of Round of 64 upsets that maximizes the expected upset
+  hit-rate, with sliders for number of upsets, minimum seed gap, minimum
+  underdog win probability, and a per-region cap. Shows the selected portfolio
+  and the candidate pool.
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in

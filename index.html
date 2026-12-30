@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="frontend/upset_finder.css">
   <link rel="stylesheet" href="frontend/bracket_optimizer.css">
   <link rel="stylesheet" href="frontend/team_deep_dive.css">
+  <link rel="stylesheet" href="frontend/upset_portfolio.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
@@ -18,6 +19,7 @@
   <script defer src="frontend/upset_finder.js"></script>
   <script defer src="frontend/bracket_optimizer.js"></script>
   <script defer src="frontend/team_deep_dive.js"></script>
+  <script defer src="frontend/upset_portfolio.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +31,7 @@
       <a href="#/upsets" data-page-link="upsets">Upset finder</a>
       <a href="#/optimizer" data-page-link="optimizer">Optimizer</a>
       <a href="#/deepdive" data-page-link="deepdive">Team deep dive</a>
+  <a href="#/portfolio" data-page-link="portfolio">Upset portfolio</a>
     </nav>
   </header>
 
@@ -323,6 +326,58 @@
       </section>
 
       <details class="about"><summary>How the outliers are computed <span>+</span></summary><p>Stats come from the teams in this year's tournament data, including play-in teams (<span id="dd-peer-count">66</span> in total). A z-score is the team's value minus the field mean, divided by the field standard deviation. Percentile is the share of teams at or below the team's value, with ties split evenly. This view does not depend on model feature importances.</p></details>
+    </div>
+    <div id="page-portfolio" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> ROUND OF 64 <span class="year-label"></span></p>
+          <h1>Build an upset <em>portfolio.</em></h1>
+          <p class="intro-copy">A set of Round of 64 upsets chosen to maximize the expected upset hit-rate, respecting a per-region cap.</p>
+        </div>
+        <div class="progress-card" id="pf-card" aria-live="polite">
+          <div class="progress-label"><span>PORTFOLIO</span></div>
+          <p class="card-copy">Loading matchups…</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="pf-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">SELECTION</p>
+            <h2 id="pf-title">Upset portfolio builder <span class="year-label"></span></h2>
+            <p id="pf-summary" aria-live="polite">Loading matchup probabilities…</p>
+          </div>
+          <button id="pf-reset" class="reset-button" type="button">Reset filters</button>
+        </div>
+        <div id="pf-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" onsubmit="return false">
+          <label class="field"><span># of upsets <b id="pf-k-value">6</b></span><input id="pf-k" type="range" min="1" max="16" step="1" value="6" aria-label="Number of upsets"></label>
+          <label class="field"><span>Min seed gap <b id="pf-gap-value">3</b></span><input id="pf-gap" type="range" min="1" max="15" step="1" value="3" aria-label="Minimum seed gap"></label>
+          <label class="field field-threshold"><span>Min P(underdog) <b id="pf-p-value">0.35</b></span><input id="pf-p" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Minimum underdog win probability"></label>
+          <label class="field"><span>Max per region <b id="pf-region-value">2</b></span><input id="pf-region" type="range" min="1" max="8" step="1" value="2" aria-label="Maximum upsets per region"></label>
+        </form>
+
+        <div class="pf-metrics" aria-live="polite">
+          <div class="pf-metric"><span class="pf-metric-label">SELECTED UPSETS</span><strong id="pf-metric-count">0</strong></div>
+          <div class="pf-metric"><span class="pf-metric-label">EXPECTED HIT-RATE</span><strong id="pf-metric-rate">–</strong></div>
+          <div class="pf-metric"><span class="pf-metric-label">EXPECTED SUCCESSES</span><strong id="pf-metric-success">–</strong></div>
+        </div>
+
+        <div class="odds-table-wrap" tabindex="0" role="region" aria-label="Selected portfolio"><table class="odds-table" id="pf-portfolio"></table></div>
+        <div id="pf-empty" class="panel-empty" hidden>No upsets met the current filters. Try lowering min seed gap or min probability.</div>
+
+        <details class="pf-pool" open>
+          <summary>Candidate pool <span>+</span></summary>
+          <p class="panel-note">Filtered pool the builder selects from (sorted by P(underdog wins)). The portfolio takes the top candidates while respecting the per-region cap.</p>
+          <div class="odds-table-wrap" tabindex="0" role="region" aria-label="Candidate pool"><table class="odds-table" id="pf-pool"></table></div>
+          <p class="panel-note" id="pf-pool-note"></p>
+        </details>
+
+        <div class="workspace-footer">
+          <span><strong>TIP</strong> &nbsp; Adjust the sliders to recompute the portfolio instantly. Upsets are defined as the higher seed number winning.</span>
+          <span>Probabilities reflect the model, not betting odds.</span>
+        </div>
+      </section>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
