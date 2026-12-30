@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="frontend/team_deep_dive.css">
   <link rel="stylesheet" href="frontend/upset_portfolio.css">
   <link rel="stylesheet" href="frontend/historical_trends.css">
+  <link rel="stylesheet" href="frontend/clusters.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
@@ -22,6 +23,7 @@
   <script defer src="frontend/team_deep_dive.js"></script>
   <script defer src="frontend/upset_portfolio.js"></script>
   <script defer src="frontend/historical_trends.js"></script>
+  <script defer src="frontend/clusters.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +37,7 @@
       <a href="#/deepdive" data-page-link="deepdive">Team deep dive</a>
   <a href="#/portfolio" data-page-link="portfolio">Upset portfolio</a>
   <a href="#/historical-trends" data-page-link="historical-trends">Historical trends</a>
+      <a href="#/clusters" data-page-link="clusters">Team clusters</a>
     </nav>
   </header>
 
@@ -469,6 +472,87 @@
       </section>
 
       <details class="about"><summary>About the data <span>+</span></summary><p>Historical aggregates come from published tournament results (years 2000–2024). Seed-vs-seed cells require at least the minimum games shown in the filter. Champion quadrant reflects the bracket region the champion came from. This view uses small aggregates only; the full historical spreads CSV is not published.</p></details>
+    </div>
+<div id="page-clusters" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> TEAM CLUSTERS <span class="year-label"></span></p>
+          <h1>Find the <em>archetypes.</em></h1>
+          <p class="intro-copy">Team-seasons grouped by similarity across offense, defense, and results — filter, color, and inspect cluster profiles.</p>
+        </div>
+        <div class="progress-card" id="cl-card" aria-live="polite">
+          <div class="progress-label"><span>CLUSTER DATA</span></div>
+          <p class="card-copy">Loading…</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="cl-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">CLUSTERS</p>
+            <h2 id="cl-title">Team clusters <span class="year-label"></span></h2>
+            <p id="cl-summary" aria-live="polite">Loading cluster data…</p>
+          </div>
+          <button id="cl-reset" class="reset-button" type="button">Reset filters</button>
+        </div>
+        <div id="cl-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" onsubmit="return false">
+          <fieldset class="field field-rounds"><legend>Years</legend><div id="cl-years" class="chip-group"></div></fieldset>
+          <fieldset class="field field-regions"><legend>Clusters</legend><div id="cl-clusters" class="chip-group"></div></fieldset>
+          <fieldset class="field field-regions"><legend>Results</legend><div id="cl-results" class="chip-group"></div></fieldset>
+          <label class="field"><span>Seeds</span>
+            <span class="range-pair"><input id="cl-seed-min" type="number" min="1" max="16" step="1" aria-label="Lowest seed"><i>to</i><input id="cl-seed-max" type="number" min="1" max="16" step="1" aria-label="Highest seed"></span>
+          </label>
+        </form>
+
+        <div class="cl-viewbar">
+          <div class="cl-colorby">
+            <span class="cl-label">Color by</span>
+            <div class="segmented" id="cl-colorby">
+              <button type="button" data-color="cluster" aria-pressed="true">Cluster</button>
+              <button type="button" data-color="seed" aria-pressed="false">Seed</button>
+              <button type="button" data-color="result" aria-pressed="false">Result</button>
+              <button type="button" data-color="year" aria-pressed="false">Year</button>
+            </div>
+          </div>
+          <div class="legend" id="cl-legend" aria-live="polite"></div>
+        </div>
+
+        <label class="cl-spotlight"><input id="cl-spotlight" type="checkbox"> Highlight latest season (2026)</label>
+
+        <nav class="tabs" aria-label="Cluster views">
+          <button type="button" data-tab="quad" aria-current="true">Quadrant</button>
+          <button type="button" data-tab="umap" aria-current="false">UMAP</button>
+          <button type="button" data-tab="profiles" aria-current="false">Cluster Profiles</button>
+        </nav>
+
+        <div class="tab-panel" id="cl-panel-quad">
+          <h3>Offense vs defense quadrant</h3>
+          <p class="panel-note">Each dot is a team-season. X is the offensive composite z-score, Y the defensive composite z-score. Quadrants label elite / defensive / offensive / below-average.</p>
+          <div class="scatter-wrap"><div id="cl-quad"></div></div>
+        </div>
+        <div class="tab-panel" id="cl-panel-umap" hidden>
+          <h3>UMAP projection</h3>
+          <p class="panel-note">2D UMAP embedding of the full feature set; points colored by the chosen attribute.</p>
+          <div class="scatter-wrap"><div id="cl-umap"></div></div>
+        </div>
+        <div class="tab-panel" id="cl-panel-profiles" hidden>
+          <h3>Cluster profiles</h3>
+          <p class="panel-note">Each cluster's size, average seed, historical wins, and top distinguishing traits. Expand a cluster for sample teams.</p>
+          <div id="cl-profiles-summary"></div>
+          <div id="cl-cluster-list" class="cl-expanders"></div>
+        </div>
+
+        <div class="workspace-footer">
+          <span><strong>TIP</strong> &nbsp; Toggle years, clusters, results, or seeds to refilter. Color by cluster, seed, result, or year. Hover a dot for details.</span>
+          <span>Clusters are KMeans on season-long stats z-scored within each year.</span>
+        </div>
+      </section>
+
+      <details class="about">
+        <summary>About the cluster data <span>+</span></summary>
+        <div id="cl-about"></div>
+      </details>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
