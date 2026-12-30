@@ -297,10 +297,24 @@
     MM.replaceParams("deepdive", new URLSearchParams({ team: state.team }));
   }
 
-  function readTeamParam() {
+  function defaultTeam() {
+    return [...teams].sort((a, b) => (adv[b]?.Champ || 0) - (adv[a]?.Champ || 0))[0];
+  }
+
+  function applyTeamParam() {
     const wanted = MM.hashParams().get("team");
-    if (wanted && teams.includes(wanted)) { state.team = wanted; return true; }
-    return false;
+    if (wanted && teams.includes(wanted)) {
+      if (state.team !== wanted) {
+        state.team = wanted;
+        el("dd-team").value = wanted;
+        render();
+      }
+      return;
+    }
+    state.team = defaultTeam();
+    el("dd-team").value = state.team;
+    render();
+    syncUrl();
   }
 
   function setup() {
@@ -323,8 +337,7 @@
     });
     window.addEventListener("mm:route", event => {
       if (event.detail.page !== "deepdive" || !ready) return;
-      if (readTeamParam()) { el("dd-team").value = state.team; render(); }
-      else if (!MM.hashParams().has("team")) syncUrl();
+      applyTeamParam();
     });
   }
 
@@ -338,11 +351,11 @@
       if (!Array.isArray(stats.metrics) || !stats.teams) throw new Error("Invalid team stats data");
       stats.metrics.forEach((name, index) => metricIndex.set(name, index));
       teams = [...seeds.keys()].sort((a, b) => MM.nameOf(a).localeCompare(MM.nameOf(b)));
-      state.team = [...teams].sort((a, b) => (adv[b]?.Champ || 0) - (adv[a]?.Champ || 0))[0];
-      readTeamParam();
+      state.team = defaultTeam();
       el("dd-peer-count").textContent = String(Object.keys(stats.teams).length);
       setup();
       ready = true;
+      applyTeamParam();
       el("dd-reset").disabled = false;
       render();
     } catch (error) {
