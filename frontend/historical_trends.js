@@ -160,40 +160,72 @@
     return { games, upsets: upsetsN, rate: games ? upsetsN / games : 0 };
   }
 
+  function heatColor(t) {
+    const r = Math.round(251 + (184 - 251) * t);
+    const g = Math.round(235 + (94 - 235) * t);
+    const b = Math.round(221 + (40 - 221) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+
   function drawBarChart(containerId, data, valueField, labelField, options = {}) {
     const {
-      width = 520, height = 220, left = 52, right = 14, top = 14, bottom = 40,
-      valueFormat = pct, barColor = "#e98a4e", xTitle, yTitle,
+      width = 420, height = 260, left = 58, right = 18, top = 32, bottom = 54,
+      valueFormat = pct, barColor = "#e98a4e", xTitle, yTitle, ariaLabel,
     } = options;
     const target = el(containerId);
     target.replaceChildren();
     if (!data.length) { target.append(make("p", "panel-empty", "No data matches the current filters.")); return; }
     const values = data.map(row => row[valueField]);
     const maxValue = Math.max(...values, 0.001);
-    const chart = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": options.ariaLabel || `Bar chart of ${valueField}` });
-    const plotH = height - bottom - top;
-    const slotW = (width - left - right) / data.length;
+    const n = data.length;
+    const plotW = width - left - right;
+    const plotH = height - top - bottom;
+    const slotW = plotW / n;
+    const barW = Math.min(30, slotW - 6);
+
+    const chart = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": ariaLabel || `Bar chart of ${valueField}` });
+
+    // Y gridlines + tick labels
+    for (let i = 0; i <= 4; i++) {
+      const tickValue = maxValue * i / 4;
+      const y = top + plotH - (tickValue / maxValue) * plotH;
+      chart.append(svg("line", { x1: left, x2: left + plotW, y1: y, y2: y, class: "ht-grid" }));
+      chart.append(svg("text", { x: left - 12, y: y + 4, class: "ht-tick", "text-anchor": "end" }, valueFormat(tickValue)));
+    }
+    // Baseline
+    chart.append(svg("line", { x1: left, x2: left + plotW, y1: top + plotH, y2: top + plotH, class: "ht-axis-line" }));
+
+    // Bars (+ value labels when few categories)
+    const showValues = n <= 8;
     data.forEach((row, index) => {
       const value = row[valueField];
       const label = String(row[labelField]);
-      const barX = left + index * slotW + 2;
-      const barW = Math.max(1, slotW - 4);
-      const barH = (value / maxValue) * plotH;
-      const bar = svg("rect", { x: barX, y: height - bottom - barH, width: barW, height: barH, class: "ht-bar", fill: barColor, "aria-label": `${label}: ${valueFormat(value)}` });
+      const barH = Math.max(2, (value / maxValue) * plotH);
+      const barX = left + index * slotW + (slotW - barW) / 2;
+      const bar = svg("rect", { x: barX, y: top + plotH - barH, width: barW, height: barH, rx: 4, class: "ht-bar", fill: barColor, "aria-label": `${label}: ${valueFormat(value)}` });
       bar.appendChild(svg("title", {}, `${label}: ${valueFormat(value)}`));
       chart.appendChild(bar);
+      if (showValues) {
+        chart.append(svg("text", { x: barX + barW / 2, y: top + plotH - barH - 7, class: "ht-value", "text-anchor": "middle" }, valueFormat(value)));
+      }
     });
-    for (let i = 0; i <= 4; i++) {
-      const tickValue = maxValue * i / 4;
-      chart.append(svg("text", { x: left - 8, y: (height - bottom - tickValue / maxValue * plotH) + 4, class: "ht-tick", "text-anchor": "end" }, valueFormat(tickValue)));
-    }
+
+    // X labels: all when few, every Nth with rotation when many
+    const rotateLabels = n > 8;
+    const labelInterval = n > 12 ? Math.ceil(n / 12) : 1;
     data.forEach((row, index) => {
+      if (index % labelInterval !== 0) return;
       const label = String(row[labelField]);
       const x = left + index * slotW + slotW / 2;
-      chart.append(svg("text", { x, y: height - 16, class: "ht-tick", "text-anchor": "middle" }, label));
+      const anchor = rotateLabels ? "end" : "middle";
+      const transform = rotateLabels ? `rotate(-40 ${x} ${height - 18})` : null;
+      chart.append(svg("text", { x, y: height - 18, class: "ht-tick", "text-anchor": anchor, transform }, label));
     });
-    chart.append(svg("text", { x: width / 2, y: height - 4, class: "ht-axis-title", "text-anchor": "middle" }, xTitle || valueField));
-    chart.append(svg("text", { transform: `translate(12 ${(top + height - bottom) / 2}) rotate(-90)`, class: "ht-axis-title", "text-anchor": "middle" }, yTitle || valueField));
+
+    // Axis titles
+    chart.append(svg("text", { x: left + plotW / 2, y: height - 8, class: "ht-axis-title", "text-anchor": "middle" }, xTitle || valueField));
+    chart.append(svg("text", { transform: `translate(16 ${top + plotH / 2}) rotate(-90)`, class: "ht-axis-title", "text-anchor": "middle" }, yTitle || valueField));
+
     target.appendChild(chart);
   }
 
@@ -202,26 +234,49 @@
     target.replaceChildren();
     if (!matrix.length) { target.append(make("p", "panel-empty", "No seed-vs-seed data matches the current filters.")); return; }
     const seeds = [...new Set(matrix.map(row => row.seed))].sort((a, b) => a - b);
-    const size = 560, cell = size / seeds.length;
-    const chart = svg("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": "Seed-vs-seed win rate heatmap" });
-    const maxRate = Math.max(...matrix.map(row => row.winRate));
+    const n = seeds.length;
+    const width = 640;
+    const left = 48, right = 20, top = 32, bottom = 46, legendH = 34, legendGap = 16;
+    const plotW = width - left - right;
+    const plotH = plotW;
+    const cell = plotW / n;
+    const height = top + plotH + bottom + legendGap + legendH;
+
+    const maxRate = Math.max(...matrix.map(row => row.winRate), 0.001);
+
+    const chart = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Seed-vs-seed win rate heatmap" });
+
+    // Gradient legend
+    const defs = svg("defs", {});
+    const grad = svg("linearGradient", { id: "ht-heat-grad", x1: "0", y1: "0", x2: "1", y2: "0" });
+    for (let i = 0; i <= 12; i++) grad.append(svg("stop", { offset: (i / 12) * 100 + "%", "stop-color": heatColor(i / 12) }));
+    defs.appendChild(grad);
+    chart.appendChild(defs);
+
+    // Axis labels
     seeds.forEach((seed, i) => {
-      chart.append(svg("text", { x: (i + 0.5) * cell, y: 16, class: "ht-tick", "text-anchor": "middle" }, String(seed)));
-      chart.append(svg("text", { x: 6, y: (i + 0.5) * cell + 5, class: "ht-tick", "text-anchor": "start" }, String(seed)));
+      chart.append(svg("text", { x: left + (i + 0.5) * cell, y: top + plotH + 20, class: "ht-tick", "text-anchor": "middle" }, String(seed)));
+      chart.append(svg("text", { x: left - 12, y: top + (i + 0.5) * cell + 4, class: "ht-tick", "text-anchor": "end" }, String(seed)));
     });
+    chart.append(svg("text", { x: left + plotW / 2, y: top + plotH + 40, class: "ht-axis-title", "text-anchor": "middle" }, "Opponent seed"));
+    chart.append(svg("text", { transform: `translate(16 ${top + plotH / 2}) rotate(-90)`, class: "ht-axis-title", "text-anchor": "middle" }, "Seed"));
+
+    // Cells
     matrix.forEach(row => {
       const x = seeds.indexOf(row.seed) * cell;
       const y = seeds.indexOf(row.opp) * cell;
       const t = row.winRate / maxRate;
-      const r = Math.round(240 + (214 - 240) * t);
-      const g = Math.round(198 + (91 - 198) * t);
-      const b = Math.round(208 + (82 - 208) * t);
-      const cellEl = svg("rect", { x, y, width: cell, height: cell, class: "ht-heat-cell", fill: `rgb(${r},${g},${b})` });
+      const cellEl = svg("rect", { x, y, width: cell, height: cell, class: "ht-heat-cell", fill: heatColor(t), stroke: "#ffffff", "stroke-width": 1, "aria-label": `Seed ${row.seed} vs ${row.opp}: ${pct(row.winRate)} (${row.wins}/${row.games})` });
       cellEl.appendChild(svg("title", {}, `Seed ${row.seed} vs ${row.opp}: ${pct(row.winRate)} (${row.wins}/${row.games})`));
       chart.appendChild(cellEl);
     });
-    chart.append(svg("text", { x: size / 2, y: size - 6, class: "ht-axis-title", "text-anchor": "middle" }, "Opponent seed"));
-    chart.append(svg("text", { transform: `translate(6 ${size / 2}) rotate(-90)`, class: "ht-axis-title", "text-anchor": "middle" }, "Seed"));
+
+    // Legend
+    const legendY = top + plotH + bottom;
+    chart.append(svg("rect", { x: left, y: legendY, width: plotW, height: 12, rx: 3, fill: "url(#ht-heat-grad)" }));
+    chart.append(svg("text", { x: left, y: legendY + 24, class: "ht-tick", "text-anchor": "start" }, "Low"));
+    chart.append(svg("text", { x: left + plotW, y: legendY + 24, class: "ht-tick", "text-anchor": "end" }, `High (${pct(maxRate)})`));
+
     target.appendChild(chart);
   }
 
@@ -233,7 +288,7 @@
     el("ht-champ-quad").replaceChildren();
     if (seedCounts.length) {
       drawBarChart("ht-champ-seed-dist", seedCounts, "titles", "seed", {
-        width: 300, height: 220, left: 40, right: 10, top: 12, bottom: 40,
+        width: 400, height: 250, left: 44, right: 12, top: 18, bottom: 50,
         valueFormat: v => String(v), barColor: "#d4713a",
         xTitle: "Seed", yTitle: "Titles",
         ariaLabel: "Champion seed distribution",
@@ -241,7 +296,7 @@
     } else { el("ht-champ-seed-dist").append(make("p", "panel-empty", "No champion data matches the current filters.")); }
     if (quadCounts.length) {
       drawBarChart("ht-champ-quad", quadCounts, "titles", "quad", {
-        width: 300, height: 220, left: 52, right: 10, top: 12, bottom: 40,
+        width: 400, height: 250, left: 64, right: 12, top: 18, bottom: 50,
         valueFormat: v => String(v), barColor: "#217a54",
         xTitle: "Quadrant", yTitle: "Titles",
         ariaLabel: "Champion quadrant origins",
@@ -281,13 +336,13 @@
     el("ht-metric-games").textContent = String(overall.games);
     el("ht-metric-rate").textContent = overall.games ? pct(overall.rate) : "–";
     drawBarChart("ht-upset-by-round", byRound, "rate", "roundLabel", {
-      width: 300, height: 220, left: 40, right: 10, top: 12, bottom: 40,
+      width: 400, height: 250, left: 52, right: 12, top: 18, bottom: 52,
       valueFormat: pct, barColor: "#e98a4e",
       xTitle: "Round", yTitle: "Upset rate",
       ariaLabel: "Upset rate by round",
     });
     drawBarChart("ht-upsets-by-year", byYear, "upsets", "year", {
-      width: 300, height: 220, left: 40, right: 10, top: 12, bottom: 40,
+      width: 400, height: 250, left: 52, right: 12, top: 18, bottom: 52,
       valueFormat: v => String(v), barColor: "#217a54",
       xTitle: "Year", yTitle: "# Upsets",
       ariaLabel: "Upsets by year",
@@ -316,7 +371,7 @@
     const data = [...bySeed.entries()].map(([seed, [games, wins]]) => ({ seed, games, winRate: games ? wins / games : 0 })).filter(row => row.games >= state.minGames).sort((a, b) => a.seed - b.seed);
     if (!data.length) { target.append(make("p", "panel-empty", "No Round of 64 games found in the selected year range.")); return; }
     drawBarChart("ht-r64-by-seed", data, "winRate", "seed", {
-      width: 520, height: 260, left: 52, right: 14, top: 14, bottom: 40,
+      width: 700, height: 320, left: 62, right: 18, top: 26, bottom: 58,
       valueFormat: pct, barColor: "#e98a4e",
       xTitle: "Seed", yTitle: "Win %",
       ariaLabel: "Round of 64 win percentage by seed",
