@@ -184,7 +184,13 @@
     ];
     t.replaceChildren(
       make("div", "", nameOf(d.team)),
-      ...rows.map(([k, v]) => make("div", "tt-row", `${k}<span>${v}</span>`))
+      ...rows.map(([k, v]) => {
+        const row = make("div", "tt-row");
+        row.append(document.createTextNode(k));
+        const span = make("span", "", String(v));
+        row.append(span);
+        return row;
+      })
     );
     t.hidden = false;
     t.style.opacity = "1";
