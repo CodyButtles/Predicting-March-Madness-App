@@ -2,8 +2,8 @@
   "use strict";
 
   const YEAR = 2026;
-  const PAGES = ["bracket", "odds", "matchup", "upsets", "optimizer", "deepdive", "portfolio"];
-  const PAGE_TITLES = { bracket: "Bracket Builder", odds: "Advancement Odds", matchup: "Game Explorer", upsets: "Upset Finder", optimizer: "Bracket Optimizer", deepdive: "Team Deep Dive", portfolio: "Upset Portfolio" };
+  const PAGES = ["bracket", "odds", "matchup", "upsets", "optimizer", "deepdive", "portfolio", "historical-trends"];
+  const PAGE_TITLES = { bracket: "Bracket Builder", odds: "Advancement Odds", matchup: "Game Explorer", upsets: "Upset Finder", optimizer: "Bracket Optimizer", deepdive: "Team Deep Dive", portfolio: "Upset Portfolio", "historical-trends": "Historical Trends" };
   const DEFAULT_PAGE = "bracket";
   const cache = new Map();
 

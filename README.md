@@ -36,6 +36,13 @@ prediction files in `predictions/2026/`:
   hit-rate, with sliders for number of upsets, minimum seed gap, minimum
   underdog win probability, and a per-region cap. Shows the selected portfolio
   and the candidate pool.
+- `#/historical-trends` — historical tournament trends
+  (`frontend/historical_trends.js`): seed-vs-seed win rates, upset rates by
+  round and year, champion seed/quadrant distribution, and Round of 64 win % by
+  seed. Reads the small public aggregates `historical_seed_results_agg.json`,
+  `historical_upsets_agg.json`, and `historical_champions_agg.json`; filters by
+  year range, rounds, and minimum games per cell. Charts are drawn inline as
+  SVG (no chart library).
 
 `frontend/site.js` holds the shared pieces (year, cached data loading, team
 names, routing). To add a page, add a `page-<name>` section and nav link in

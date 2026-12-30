@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="frontend/bracket_optimizer.css">
   <link rel="stylesheet" href="frontend/team_deep_dive.css">
   <link rel="stylesheet" href="frontend/upset_portfolio.css">
+  <link rel="stylesheet" href="frontend/historical_trends.css">
   <script defer src="frontend/site.js"></script>
   <script defer src="frontend/static_bracket.js"></script>
   <script defer src="frontend/advancement_odds.js"></script>
@@ -20,6 +21,7 @@
   <script defer src="frontend/bracket_optimizer.js"></script>
   <script defer src="frontend/team_deep_dive.js"></script>
   <script defer src="frontend/upset_portfolio.js"></script>
+  <script defer src="frontend/historical_trends.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -32,6 +34,7 @@
       <a href="#/optimizer" data-page-link="optimizer">Optimizer</a>
       <a href="#/deepdive" data-page-link="deepdive">Team deep dive</a>
   <a href="#/portfolio" data-page-link="portfolio">Upset portfolio</a>
+  <a href="#/historical-trends" data-page-link="historical-trends">Historical trends</a>
     </nav>
   </header>
 
@@ -378,6 +381,94 @@
           <span>Probabilities reflect the model, not betting odds.</span>
         </div>
       </section>
+    </div>
+    <div id="page-historical-trends" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> HISTORICAL TOURNAMENT <span class="year-label"></span></p>
+          <h1>March Madness <em>trends.</em></h1>
+          <p class="intro-copy">Seed-vs-seed win rates, upset rates by round and year, and champion seed distribution from historical tournament results.</p>
+        </div>
+        <div class="progress-card" id="ht-card" aria-live="polite"><div class="progress-label"><span>HISTORICAL DATA</span></div><p class="card-copy">Loading…</p></div>
+      </section>
+
+      <section class="workspace" aria-labelledby="ht-title">
+        <div class="workspace-top">
+          <div>
+            <p class="eyebrow dark-eyebrow">FILTERS</p>
+            <h2 id="ht-title">Historical tournament trends <span class="year-label"></span></h2>
+            <p id="ht-summary" aria-live="polite">Loading historical data…</p>
+          </div>
+          <button id="ht-reset" class="reset-button" type="button">Reset filters</button>
+        </div>
+        <div id="ht-status" role="status" aria-live="polite"></div>
+        <form class="odds-filters" onsubmit="return false">
+          <label class="field"><span>Year range</span>
+            <span class="range-pair"><input id="ht-year-min" type="number" min="1900" max="2100" step="1" aria-label="Start year"><i>to</i><input id="ht-year-max" type="number" min="1900" max="2100" step="1" aria-label="End year"></span>
+          </label>
+          <fieldset class="field field-rounds"><legend>Rounds</legend><div id="ht-rounds" class="round-chips"></div></fieldset>
+          <label class="field"><span>Min games per cell <b id="ht-min-games-value">3</b></span><input id="ht-min-games" type="number" min="1" max="500" step="1" value="3" aria-label="Minimum games per seed-vs-seed cell"></label>
+        </form>
+
+        <section class="ht-champions" aria-label="Champions">
+          <h3>Champions</h3>
+          <p class="panel-note">Champion seed distribution and which bracket quadrant the champions came from.</p>
+          <div class="ht-chart-row">
+            <article class="ht-panel">
+              <h4>Champion seed distribution</h4>
+              <div id="ht-champ-seed-dist" class="ht-chart"></div>
+            </article>
+            <article class="ht-panel">
+              <h4>Champion quadrant origins</h4>
+              <div id="ht-champ-quad" class="ht-chart"></div>
+            </article>
+          </div>
+          <details class="ht-champ-list" open>
+            <summary>Champion list (by year) <span>+</span></summary>
+            <div class="odds-table-wrap"><table class="odds-table" id="ht-champ-table"></table></div>
+          </details>
+        </section>
+
+        <section class="ht-seedmatrix" aria-label="Seed-vs-seed win rates">
+          <h3>Seed-vs-Seed Win Rates</h3>
+          <p class="panel-note">Cell shows P(row seed beats column seed) in actual tournament games. Use filters above to restrict years/rounds.</p>
+          <div id="ht-heatmap-wrap" class="ht-chart-wrap"><div id="ht-heatmap" class="ht-chart"></div></div>
+          <div id="ht-heatmap-empty" class="panel-empty" hidden>No seed-vs-seed data matches the current filters.</div>
+        </section>
+
+        <section class="ht-upsetrates" aria-label="Upset rates">
+          <h3>Upset Rates</h3>
+          <p class="panel-note">An upset is defined as the winner having a worse (higher) seed number than the loser.</p>
+          <div class="ht-metrics" aria-live="polite">
+            <div class="ht-metric"><span class="ht-metric-label">GAMES IN FILTER</span><strong id="ht-metric-games">0</strong></div>
+            <div class="ht-metric"><span class="ht-metric-label">OVERALL UPSET RATE</span><strong id="ht-metric-rate">–</strong></div>
+          </div>
+          <div class="ht-chart-row">
+            <article class="ht-panel">
+              <h4>Upset rate by round</h4>
+              <div id="ht-upset-by-round" class="ht-chart"></div>
+            </article>
+            <article class="ht-panel">
+              <h4>Upsets by year</h4>
+              <div id="ht-upsets-by-year" class="ht-chart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="ht-r64" aria-label="Round of 64 win pct by seed">
+          <h3>Round of 64: Win % by Seed</h3>
+          <p class="panel-note">For the selected year range, how often each seed wins in Round of 64 games.</p>
+          <div id="ht-r64-by-seed" class="ht-chart"></div>
+          <div id="ht-r64-empty" class="panel-empty" hidden>No Round of 64 games found in the selected year range.</div>
+        </section>
+
+        <div class="workspace-footer">
+          <span><strong>TIP</strong> &nbsp; Narrow the year range or rounds to see how trends shift over time.</span>
+          <span>Upset = winner has a higher (worse) seed number than the loser.</span>
+        </div>
+      </section>
+
+      <details class="about"><summary>About the data <span>+</span></summary><p>Historical aggregates come from published tournament results (years 2000–2024). Seed-vs-seed cells require at least the minimum games shown in the filter. Champion quadrant reflects the bracket region the champion came from. This view uses small aggregates only; the full historical spreads CSV is not published.</p></details>
     </div>
   </main>
   <footer class="site-footer"><span>REASON<span>FOR</span>MADNESS</span><span>BUILT FOR THE MADNESS. BACKED BY DATA.</span></footer>
