@@ -163,39 +163,36 @@
   function drawBarChart(containerId, data, valueField, labelField, options = {}) {
     const {
       width = 520, height = 220, left = 52, right = 14, top = 14, bottom = 40,
-      valueFormat = pct, barColor = "#e98a4e", xTitle, yTitle, horizontal = false,
+      valueFormat = pct, barColor = "#e98a4e", xTitle, yTitle,
     } = options;
     const target = el(containerId);
     target.replaceChildren();
     if (!data.length) { target.append(make("p", "panel-empty", "No data matches the current filters.")); return; }
     const values = data.map(row => row[valueField]);
     const maxValue = Math.max(...values, 0.001);
-    const labels = data.map(row => row[labelField]);
-    const maxLabel = Math.max(...labels.map(String).map(s => s.length), 4);
     const chart = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": options.ariaLabel || `Bar chart of ${valueField}` });
-    const scale = horizontal ? (value => left + value / maxValue * (width - left - right)) : (value => left + value / maxValue * (width - left - right));
-    const yPos = (index, count) => horizontal ? (height - bottom - (index + 0.5) * (height - bottom - top) / count) : (height - bottom - value / maxValue * (height - bottom - top));
-    const barHeight = horizontal ? Math.max(4, (height - bottom - top) / data.length * 0.7) : null;
+    const plotH = height - bottom - top;
+    const slotW = (width - left - right) / data.length;
     data.forEach((row, index) => {
       const value = row[valueField];
       const label = String(row[labelField]);
-      const barX = horizontal ? left : scale(value);
-      const barY = horizontal ? yPos(index, data.length) - barHeight / 2 : height - bottom - value / maxValue * (height - bottom - top);
-      const barW = horizontal ? Math.max(1, value / maxValue * (width - left - right)) : Math.max(1, (width - left - right) / data.length - 4);
-      const barH = horizontal ? barHeight : value / maxValue * (height - bottom - top);
-      const bar = svg("rect", { x: barX, y: barY, width: barW, height: barH, class: "ht-bar", "aria-label": `${label}: ${valueFormat(value)}` });
+      const barX = left + index * slotW + 2;
+      const barW = Math.max(1, slotW - 4);
+      const barH = (value / maxValue) * plotH;
+      const bar = svg("rect", { x: barX, y: height - bottom - barH, width: barW, height: barH, class: "ht-bar", fill: barColor, "aria-label": `${label}: ${valueFormat(value)}` });
       bar.appendChild(svg("title", {}, `${label}: ${valueFormat(value)}`));
       chart.appendChild(bar);
     });
     for (let i = 0; i <= 4; i++) {
       const tickValue = maxValue * i / 4;
-      const tx = horizontal ? height - bottom + 16 : scale(tickValue);
-      const ty = horizontal ? yPos(i, 5) + 4 : height - bottom + 16;
-      const anchor = horizontal ? "end" : "middle";
-      chart.append(svg("text", { x: left - 8, y: ty - 4, class: "ht-tick", "text-anchor": anchor }, valueFormat(tickValue)));
-      chart.append(svg("text", { x: tx, y: ty, class: "ht-tick", "text-anchor": anchor }, horizontal ? label : tickValue.toFixed(0)));
+      chart.append(svg("text", { x: left - 8, y: (height - bottom - tickValue / maxValue * plotH) + 4, class: "ht-tick", "text-anchor": "end" }, valueFormat(tickValue)));
     }
-    chart.append(svg("text", { x: width / 2, y: height - 6, class: "ht-axis-title", "text-anchor": "middle" }, xTitle || valueField));
+    data.forEach((row, index) => {
+      const label = String(row[labelField]);
+      const x = left + index * slotW + slotW / 2;
+      chart.append(svg("text", { x, y: height - 16, class: "ht-tick", "text-anchor": "middle" }, label));
+    });
+    chart.append(svg("text", { x: width / 2, y: height - 4, class: "ht-axis-title", "text-anchor": "middle" }, xTitle || valueField));
     chart.append(svg("text", { transform: `translate(12 ${(top + height - bottom) / 2}) rotate(-90)`, class: "ht-axis-title", "text-anchor": "middle" }, yTitle || valueField));
     target.appendChild(chart);
   }
@@ -304,9 +301,6 @@
   function renderR64BySeed() {
     const target = el("ht-r64-by-seed");
     target.replaceChildren();
-    const r64 = seedMatrix().filter(row => {
-      // Round of 64 only: filter original seed results to round 1
-    });
     const round1 = filteredSeedResults().filter(row => toInt(row.round) === 1);
     const bySeed = new Map();
     round1.forEach(row => {
