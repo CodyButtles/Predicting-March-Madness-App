@@ -97,3 +97,4 @@ Token guidance:
 
 - The app is pinned to a single year (2024) for public deployment.
 - If you run this repo locally without the private data repo + token, pages that require data will fail with missing-file errors.
+
